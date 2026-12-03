@@ -27,7 +27,8 @@ class FeatureUiTest {
   val f=File(rule.activity.cacheDir,"preview.docx")
   ZipOutputStream(f.outputStream()).use { z -> z.putNextEntry(ZipEntry("word/document.xml"));z.write("<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:body><w:p><w:r><w:t>Тест документа АЕС</w:t></w:r></w:p></w:body></w:document>".toByteArray());z.closeEntry() }
   rule.activity.runOnUiThread {rule.activity.setContent { MaterialTheme {DocumentPreview(f){}} }}
-  rule.waitUntil(10000) {rule.onAllNodesWithText("Тест документа АЕС",substring=true).fetchSemanticsNodes().isNotEmpty()}
+  try { rule.waitUntil(10000) {rule.onAllNodesWithText("Тест документа АЕС",substring=true).fetchSemanticsNodes().isNotEmpty()} }
+  catch (e: Exception) { throw AssertionError("DOCX preview: " + rule.onAllNodesWithText("Не вдалося відкрити", substring=true).fetchSemanticsNodes().joinToString { it.config.toString() }, e) }
   rule.onNodeWithText("Тест документа АЕС",substring=true).assertExists()
  }
  @Test fun pdfPreviewChangesPage() {

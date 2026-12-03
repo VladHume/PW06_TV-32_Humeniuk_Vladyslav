@@ -38,7 +38,7 @@ data class VectorReading(val x: Double, val y: Double, val z: Double, val timest
 object EventNotifications {
     fun show(context: Context, category: String, id: Int, text: String) {
         val nm = context.getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel(category, if(category=="sensor") "Порогові події сенсорів" else "Нагадування", NotificationManager.IMPORTANCE_DEFAULT))
+        if (android.os.Build.VERSION.SDK_INT >= 26) nm.createNotificationChannel(NotificationChannel(category, if(category=="sensor") "Порогові події сенсорів" else "Нагадування", NotificationManager.IMPORTANCE_DEFAULT))
         val open = PendingIntent.getActivity(context, id, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         val ack = PendingIntent.getBroadcast(context, id, Intent(context, EventReceiver::class.java).putExtra("eventId",id), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         nm.notify(id, NotificationCompat.Builder(context,category).setSmallIcon(android.R.drawable.ic_dialog_info)

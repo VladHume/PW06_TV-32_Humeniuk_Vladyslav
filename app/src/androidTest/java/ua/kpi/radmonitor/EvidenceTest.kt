@@ -33,10 +33,9 @@ class EvidenceTest {
                 )
                 .apply { mkdirs() }
         File(folder, "$name.png").outputStream().use {
-            rule
-                .onRoot()
-                .captureToImage()
-                .asAndroidBitmap()
+            // Dialogs own a separate window; select it by semantics.
+            (if (name == "09-form") rule.onNode(isDialog()) else rule.onRoot())
+                .captureToImage().asAndroidBitmap()
                 .compress(Bitmap.CompressFormat.PNG, 100, it)
         }
     }
@@ -44,6 +43,9 @@ class EvidenceTest {
     @Test
     fun captureScreens() {
         capture("01-login")
+        rule.onNodeWithText("Створити обліковий запис").performClick()
+        capture("07-register")
+        rule.onNodeWithText("Повернутися до входу").performClick()
         rule.onNodeWithText("Увійти").performClick()
         rule.waitUntil(10000) {
             rule.onAllNodesWithText("Огляд станції").fetchSemanticsNodes().isNotEmpty()
@@ -56,6 +58,13 @@ class EvidenceTest {
             }
             rule.onNodeWithText("Журнал", useUnmergedTree = true).performClick()
             capture("03-records")
+            rule.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Деталі Пост A"))
+            rule.onNodeWithText("Деталі Пост A").performScrollTo().performClick()
+            capture("08-details")
+            rule.onNodeWithText("Журнал", useUnmergedTree = true).performClick()
+            rule.onNodeWithText("Новий запис").performScrollTo().performClick()
+            capture("09-form")
+            rule.onNodeWithText("Скасувати").performClick()
         }
         if (BuildConfig.PRACTICAL >= 4) {
             rule.onNodeWithText("Мапа", useUnmergedTree = true).performClick()

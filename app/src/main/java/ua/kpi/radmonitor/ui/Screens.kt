@@ -95,7 +95,7 @@ fun MonitorApp(vm: MonitorViewModel = viewModel()) {
                     Column(Modifier.weight(1f).padding(start = 12.dp)) {
                         Text("АЕС · Моніторинг", fontWeight = FontWeight.Bold, fontSize = 20.sp)
                         Text(
-                            "Варіант 4 · Практична ${BuildConfig.PRACTICAL}",
+                            if (BuildConfig.IS_RGR) "Варіант 4 · РГР" else "Варіант 4 · Практична ${BuildConfig.PRACTICAL}",
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }

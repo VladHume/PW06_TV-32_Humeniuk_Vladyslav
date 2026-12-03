@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ua.kpi.radmonitor.ApiTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-03T15:38:19" hostname="local" time="1.836">
+  <properties/>
+  <testcase name="duplicateRegistrationIsRejected" classname="ua.kpi.radmonitor.ApiTest" time="1.706"/>
+  <testcase name="offlineError" classname="ua.kpi.radmonitor.ApiTest" time="0.036"/>
+  <testcase name="loginAndProtectedEndpoint" classname="ua.kpi.radmonitor.ApiTest" time="0.017"/>
+  <testcase name="viewerRole" classname="ua.kpi.radmonitor.ApiTest" time="0.029"/>
+  <testcase name="wrongPassword" classname="ua.kpi.radmonitor.ApiTest" time="0.016"/>
+  <testcase name="expiredMockSessionIsRejected" classname="ua.kpi.radmonitor.ApiTest" time="0.014"/>
+  <testcase name="serviceUnavailable" classname="ua.kpi.radmonitor.ApiTest" time="0.009"/>
+  <testcase name="deniedWithoutToken" classname="ua.kpi.radmonitor.ApiTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

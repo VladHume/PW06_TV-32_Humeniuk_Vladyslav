@@ -1,0 +1,41 @@
+{
+  "rows": [
+    [
+      "Debug APK",
+      "Успішна збірка та встановлення; ua.kpi.radmonitor.rgr"
+    ],
+    [
+      "Локальні JUnit-тести",
+      "31 виконано; 0 невдач; 0 помилок; 0 пропусків"
+    ],
+    [
+      "ViewModel, Robolectric",
+      "6 запусків: 3 сценарії × API 24 і 34"
+    ],
+    [
+      "Android Lint",
+      "0 помилок; 39 попереджень; 7 інформаційних зауважень"
+    ],
+    [
+      "Instrumentation, Android 14 / API 34",
+      "9 тестів виконано успішно, включно із захопленням 9 екранів"
+    ]
+  ],
+  "detail": "Перевірка 03.12.2026: assembleDebug, assembleDebugAndroidTest, testDebugUnitTest та lintDebug завершилися успішно. Локально виконано 31 тест без невдач і пропусків. ViewModelIntegrationTest перевірено на API 24 та API 34. На окремому емуляторі Android 14 (API 34) виконано 9 instrumentation-тестів без невдач. Захоплено 9 актуальних скріншотів РГР, включно з реєстрацією, деталями й формою запису. Lint: 0 помилок, 39 попереджень, 7 інформаційних зауважень. Зауваження стосуються, зокрема, доступності новіших залежностей, KSP та targetSdk; targetSdk 34 відповідає виданій методичці.",
+  "unit": {
+    "tests": 31,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "Warning": 39,
+    "Information": 7
+  },
+  "instrumentation": {
+    "tests": 9,
+    "failures": 0,
+    "api": 34
+  },
+  "base_commit": "45495003f6597d4407c425b6de7b5d2f1412cf68"
+}
